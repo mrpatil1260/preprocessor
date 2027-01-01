@@ -1,46 +1,60 @@
-# C Preprocessor System
+# C Preprocessor (Mini Project)
 
-A C-based mini project demonstrating a simplified source-code preprocessing workflow, including comment handling, file operations, macro processing, and source-file processing.
+A learning-oriented C program that demonstrates selected preprocessing tasks: removing comments, handling basic `#include` directives, and expanding object-like and function-like macros.
 
-## Project structure
+## Features
+
+- Removes single-line and multi-line comments while preserving comment-like text inside string and character literals.
+- Handles basic system and local header includes.
+- Supports simple object-like macros (for example, `#define LIMIT 10`).
+- Supports basic function-like macros (for example, `#define SQUARE(x) ((x) * (x))`).
+- Writes the processed output to a `.i` file.
+
+## Project files
 
 | File | Purpose |
-|---|---|
-| `main.c` | Program entry point |
-| `preprocessor.h` | Shared declarations |
-| `comment.c` | Comment handling |
-| `files.c` | File operations |
-| `macros.c` | Macro processing |
-| `process_file.c` | Source processing |
-| `test_file.c` | Test input |
-| `Makefile` | Build instructions |
+| --- | --- |
+| `main.c` | Validates command-line input and creates the output file |
+| `preprocessor.h` | Shared definitions and function declarations |
+| `comment.c` | Comment removal |
+| `files.c` | Basic include-file handling |
+| `macros.c` | Macro storage and expansion |
+| `process_file.c` | Coordinates preprocessing |
+| `test_file.c` | Sample input used to demonstrate the features |
+| `Makefile` | Build and clean targets |
 
 ## Build
 
-The project includes a Makefile. Build with:
+Requirements: GCC and GNU Make.
 
 ```bash
 make
 ```
 
-Check the Makefile for the generated executable name and any project-specific run instructions.
+## Run
 
-## Concepts covered
+```bash
+./mypreprocessor test_file.c
+```
 
-- Modular C programming
-- Header files and multiple source files
-- File handling
-- Comment and macro processing concepts
-- Building a multi-file C project with Make
+The program writes the result to `test_file.i`.
 
-## Original source and attribution
+To remove generated object files and the executable:
 
-This institute-assigned project is based on the original repository by **Aayush Bhargava**:
+```bash
+make clean
+```
 
-https://github.com/aayush-bhargava/preprocessor-system
+## Scope and limitations
 
-The original source files have been retained for study and institute project work. The original implementation is not claimed as entirely my own. Any independent changes will be described in later commits.
+This is an educational mini preprocessor, not a complete implementation of the C standard preprocessor. It supports a limited subset of preprocessing behavior. Complex include search paths, conditional directives such as `#if` / `#ifdef`, variadic macros, token pasting, stringification, recursive macro expansion, and full compiler-compatible preprocessing are outside its current scope.
 
-## Verification status
+Review and test the implementation against your institute's requirements before relying on it for other C programs.
 
-The source files have been copied. Compilation and runtime behavior have not yet been independently verified in this environment.
+## Source attribution
+
+The source files in this repository are based on the institute-assigned project originally published by **Aayush Bhargava**:
+
+- Original repository: https://github.com/aayush-bhargava/preprocessor-system
+
+This repository is a personal copy for learning and institute project work. Original authorship is credited; the code is not being represented as wholly original work.
